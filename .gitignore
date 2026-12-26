@@ -3,3 +3,4 @@ oauth/
 *.log
 .update-backup/
 codemode-servers.json
+run-update.vbs

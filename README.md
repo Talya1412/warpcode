@@ -104,11 +104,11 @@ return { done: true, deps: deps.length };    // only this returns to the model
 
 ```jsonc
 {
-  "mcpServers": {
+  "servers": {
     "some-http-server": {
       "url": "https://example.com/mcp",
       "headers": { "Authorization": "Bearer ${MY_API_KEY}" },  // env var expansion
-      "oauth": true                                           // optional: auto OAuth
+      "oauth": "some-http-server"                             // optional: auto OAuth (token file name)
     },
     "some-stdio-server": {
       "command": "npx",
@@ -155,7 +155,14 @@ warpcode also picks up tokens already stored by Devin (`%APPDATA%/devin/mcp/oaut
 node update.js
 ```
 
-Updates dependencies (firecrawl-mcp, MCP SDK) with backup → smoke test → automatic rollback on failure. Safe to schedule — e.g. as a weekly Windows Scheduled Task (`run-update.vbs` is a silent wrapper).
+Updates dependencies (firecrawl-mcp, MCP SDK) with backup → smoke test → automatic rollback on failure. Safe to schedule — on Windows, create a silent VBS wrapper and register it as a weekly task:
+
+```bat
+:: run-update.vbs (one line, adjust paths)
+CreateObject("Wscript.Shell").Run "cmd /c ""C:\Program Files\nodejs\node.exe"" ""C:\path\to\warpcode\update.js"" >> ""C:\path\to\warpcode\update.log"" 2>&1", 0, True
+
+schtasks /create /tn WarpcodeAutoUpdate /tr "wscript.exe \"C:\path\to\warpcode\run-update.vbs\"" /sc weekly /d SUN /st 09:00
+```
 
 Note: the warpcode core itself is intentionally not auto-updated from upstream — upstream is abandoned and this fork carries critical patches.
 

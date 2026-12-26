@@ -20,7 +20,7 @@ const run = (cmd, args, timeoutMs = 180000) => new Promise((resolve) => {
 
 const smokeTest = () => new Promise((resolve) => {
     const child = spawn(process.execPath, [path.join(dir, 'build', 'index.js')], {
-        env: { ...process.env, CODEMODE_SERVERS: process.env.CODEMODE_SERVERS || 'C:/Users/hoang/AppData/Roaming/devin/codemode-servers.json' },
+        env: { ...process.env, CODEMODE_SERVERS: process.env.CODEMODE_SERVERS || path.join(dir, 'codemode-servers.json') },
         stdio: ['pipe', 'pipe', 'ignore'],
     });
     let buf = '';

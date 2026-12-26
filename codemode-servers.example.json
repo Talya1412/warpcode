@@ -1,5 +1,5 @@
 {
-  "mcpServers": {
+  "servers": {
     "context7": {
       "url": "https://mcp.context7.com/mcp"
     },
@@ -9,23 +9,20 @@
     "exa": {
       "url": "https://mcp.exa.ai/mcp"
     },
-    "firecrawl": {
-      "command": "npx",
-      "args": ["-y", "firecrawl-mcp"],
-      "env": {
-        "FIRECRAWL_API_KEY": ""
-      }
+    "parallel": {
+      "url": "https://mcp.parallel.ai/mcp"
     },
     "tavily": {
-      "url": "https://mcp.tavily.com/mcp/",
-      "oauth": true
-    },
-    "parallel": {
-      "url": "https://mcp.parallel.ai/v1beta1/mcp"
+      "url": "https://mcp.tavily.com/mcp",
+      "oauth": "tavily"
     },
     "browserless": {
-      "url": "https://production--browserless-mcp-server.mcp-cloudfare-browserless.workers.ai/mcp",
-      "oauth": true
+      "url": "https://mcp.browserless.io/mcp",
+      "oauth": "browserless"
+    },
+    "firecrawl": {
+      "command": "npx",
+      "args": ["-y", "firecrawl-mcp"]
     }
   }
 }

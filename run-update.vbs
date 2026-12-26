@@ -1,1 +1,0 @@
-CreateObject("Wscript.Shell").Run "cmd /c ""C:\Program Files\nodejs\node.exe"" ""C:\Users\hoang\AppData\Roaming\devin\codemode-mcp\update.js"" >> ""C:\Users\hoang\AppData\Roaming\devin\codemode-mcp\update.log"" 2>&1", 0, True
