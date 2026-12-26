@@ -1,0 +1,32 @@
+{
+  "name": "warpcode",
+  "version": "1.0.0",
+  "description": "Turbocharged Code Mode MCP server. Batch shell commands, filesystem, HTTP and upstream MCP tools into a single sandboxed code execution — one tool call instead of many agent round-trips.",
+  "type": "module",
+  "main": "build/index.js",
+  "bin": {
+    "warpcode": "build/index.js"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Talya1412/warpcode"
+  },
+  "keywords": [
+    "mcp",
+    "code-mode",
+    "agents",
+    "llm",
+    "token-efficient",
+    "batching",
+    "sandbox"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.25.1",
+    "firecrawl-mcp": "^3.47.0",
+    "zod": "4.2.1"
+  }
+}

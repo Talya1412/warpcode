@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "context7": {
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "deepwiki": {
+      "url": "https://mcp.deepwiki.com/mcp"
+    },
+    "exa": {
+      "url": "https://mcp.exa.ai/mcp"
+    },
+    "firecrawl": {
+      "command": "npx",
+      "args": ["-y", "firecrawl-mcp"],
+      "env": {
+        "FIRECRAWL_API_KEY": ""
+      }
+    },
+    "tavily": {
+      "url": "https://mcp.tavily.com/mcp/",
+      "oauth": true
+    },
+    "parallel": {
+      "url": "https://mcp.parallel.ai/v1beta1/mcp"
+    },
+    "browserless": {
+      "url": "https://production--browserless-mcp-server.mcp-cloudfare-browserless.workers.ai/mcp",
+      "oauth": true
+    }
+  }
+}
